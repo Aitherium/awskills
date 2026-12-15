@@ -10,6 +10,11 @@ Prompt knowledge dies in a transcript. A skill is a procedure written once, in a
 git clone https://github.com/Aitherium/awskills
 ```
 
+## In Claude Code
+
+- command: `adk harness skills` (awsh)
+- command: `adk skills install` (awsh)
+
 ## Use it in 30 seconds
 
 Copy one .md into your agent's skills dir and tell it to use that skill.
