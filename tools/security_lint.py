@@ -354,7 +354,10 @@ def _selftest() -> int:
 
 def main(argv: list[str]) -> int:
     args = argv[1:]
-    if args and args[0] == "--selftest":
+    if args and args[0] in ("-h", "--help"):
+        print((__doc__ or "").strip())
+        return 0
+    if args and args[0] in ("--selftest", "--self-test"):
         return _selftest()
     explicit = bool(args)
     targets = _resolve_targets(args)

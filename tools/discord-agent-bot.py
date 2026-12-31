@@ -17,8 +17,7 @@ Discord. Two client paths:
 
 Run:
 
-    pip install 'awdk[channels]'        # the agent toolkit + discord.py
-    pip install 'aither-adk[channels]'        # the agent toolkit + discord.py
+    pip install 'awdk[channels]'              # the agent toolkit + discord.py
     adk install pack:<your-pack>              # any pack you have installed
     DISCORD_BOT_TOKEN=<token> python discord-agent-bot.py --identity <your-identity>
 

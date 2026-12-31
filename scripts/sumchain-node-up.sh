@@ -11,7 +11,7 @@
 #   4. run the validator, and verify RPC :8545 is live AND blocks are being produced.
 #
 # The devnet config is injected by the caller as base64 env vars (SSOT stays in the
-# AitherOS repo at AitherOS/external/sumchain-devnet/), so this script embeds no secrets.
+# caller's deployment config), so this script embeds no secrets.
 #
 # Usage (driven by the sanctioned fleet tool, omninode_sumchain_up.py):
 #   SUMCHAIN_GENESIS_B64=... SUMCHAIN_VALKEY_B64=... SUMCHAIN_NODETOML_B64=... \
