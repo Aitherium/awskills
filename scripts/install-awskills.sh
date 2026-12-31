@@ -27,8 +27,8 @@ while [ $# -gt 0 ]; do
     --dry-run) DRY_RUN=1 ;;
     --force)   FORCE=1 ;;
     --list)    LIST_ONLY=1 ;;
-    --target)  TARGETS="${2:-}"; shift ;;
-    --only)    ONLY="${2:-}"; shift ;;
+    --target)  [ $# -ge 2 ] || die "--target requires a value"; TARGETS="$2"; shift ;;
+    --only)    [ $# -ge 2 ] || die "--only requires a value"; ONLY="$2"; shift ;;
     -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
     *) die "unknown argument: $1 (try --help)" ;;
   esac
@@ -36,6 +36,8 @@ while [ $# -gt 0 ]; do
 done
 
 [ -d "$SRC_DIR" ] || die "skills/ not found next to this script — run it from a clone of the repo"
+
+AITHER_HOME_DIR="${AITHER_HOME:-$HOME/.aither}"
 
 # name|layout|path  — path is expanded AFTER detection so $HOME/PWD resolve correctly.
 # Agents relocate their config dirs between versions; if one is wrong for your version,
@@ -45,6 +47,7 @@ done
 TARGET_DEFS="
 claude-code|flat|$HOME/.claude/commands
 claude-code-skills|folder|$HOME/.claude/skills
+awsh|folder|$AITHER_HOME_DIR/skills
 openclaw|folder|$HOME/.openclaw/workspace/skills
 hermes|folder|$HOME/.hermes/skills
 tau|folder|$HOME/.tau/skills
@@ -61,6 +64,7 @@ opencode|folder|$PWD/.opencode/skills
 detect_root() {
   case "$1" in
     claude-code|claude-code-skills) [ -d "$HOME/.claude" ] ;;
+    awsh)      [ -d "$AITHER_HOME_DIR" ] ;;
     openclaw)  [ -d "$HOME/.openclaw" ] ;;
     hermes)    [ -d "$HOME/.hermes" ] ;;
     tau)       [ -d "$HOME/.tau" ] ;;

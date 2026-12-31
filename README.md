@@ -13,7 +13,7 @@
 Use with Hermes: `hermes skills tap add Aitherium/awskills` (then `hermes skills install Aitherium/awskills/<skill>`).
 
 **Learn to run coding agents at program scale — from measured telemetry, not vibes.**
-Free, MIT-licensed. The operating doctrine, plus 40+ battle-tested skills.
+Free, MITNC-1.0-licensed. The operating doctrine, plus 100+ battle-tested skills.
 
 Most advice about working with AI coding agents is somebody's feeling. This repo is one
 operator's logs: **27,939 prompts across 3,183 sessions over 210 days**, re-measured on a
@@ -136,10 +136,11 @@ Then tell your agent: **"use the aither-start skill"**.
 ```
 awskills/
 ├── codex/      # the Developer Codex — the reading path + the twenty-nine laws
-├── skills/     # skill files (.md) — install into any agent, see `install-skills`
+├── skills/     # skill files (.md + <name>/SKILL.md tap copies) — see `install-skills`
+├── hooks/      # portable Claude Code / agent Stop & PreToolUse guard hooks
 ├── scripts/    # standalone scripts you can run directly
-├── tools/      # MCP tools / CLI utilities
-└── packs/      # themed bundles (docker, deploy, security)
+├── tools/      # MCP tools / CLI utilities & checkers
+└── tests/      # validation suite (frontmatter, links, leaks, tool self-tests)
 ```
 
 ### Installing into your agent
@@ -505,7 +506,7 @@ More agent-ops glue is on the way. Star the repo to follow along — and PRs/iss
 
 ## License
 
-[MIT](https://github.com/Aitherium/awskills/blob/main/LICENSE) © Aitherium. Use it, fork it, ship it.
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (`SPDX-License-Identifier: LicenseRef-MITNC-1.0`) © Aitherium.
 
 <!-- aither-ecosystem:start GENERATED from the ecosystem registry. Edits here are overwritten; change the registry instead. -->
 

@@ -415,7 +415,7 @@ function Get-StaleClaudeSessions {
 function ConvertTo-ClaudeProjectFolderName([string]$Dir) {
     # Claude Code's own encoding of a session's START directory into its folder
     # under ~/.claude/projects: every non-alphanumeric becomes '-'
-    # (C:\AitherOS-Fresh -> C--AitherOS-Fresh).
+    # (C:\MyProject -> C--MyProject).
     $Dir -replace '[^A-Za-z0-9]', '-'
 }
 
@@ -1295,7 +1295,7 @@ if ($Json) {
             when       = if ($_.When) { $_.When.ToString('o') } else { $null }
             age        = (Format-Age $_.When).Trim()
             live       = $_.Live       # open in another window RIGHT NOW — resuming duplicates it
-            name       = $_.LiveName   # Claude's own name for the live process, e.g. aitheros-fresh-68
+            name       = $_.LiveName   # Claude's own name for the live process, e.g. my-project-68
             kind       = $_.LiveKind   # "interactive" | "bg" | null
             attachOnly = $_.IsBg       # bg agent: ATTACH (`claude agents`) or --fork-session; a resume is refused
         }

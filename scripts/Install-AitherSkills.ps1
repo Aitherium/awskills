@@ -64,6 +64,7 @@ $Target = Split-ListArg $Target
 $Only   = Split-ListArg $Only
 
 $home_ = $HOME
+$aitherHome = if ($env:AITHER_HOME) { $env:AITHER_HOME } else { Join-Path $home_ '.aither' }
 $cwd = (Get-Location).Path
 
 # Agents relocate their config dirs between versions. If a Path below is wrong for your
@@ -73,6 +74,7 @@ $cwd = (Get-Location).Path
 $targets = @(
     [pscustomobject]@{ Name='claude-code';        Layout='flat';   Path="$home_\.claude\commands";        DetectRoot="$home_\.claude" }
     [pscustomobject]@{ Name='claude-code-skills'; Layout='folder'; Path="$home_\.claude\skills";          DetectRoot="$home_\.claude" }
+    [pscustomobject]@{ Name='awsh';               Layout='folder'; Path=(Join-Path $aitherHome 'skills');  DetectRoot=$aitherHome }
     [pscustomobject]@{ Name='openclaw';           Layout='folder'; Path="$home_\.openclaw\workspace\skills"; DetectRoot="$home_\.openclaw" }
     [pscustomobject]@{ Name='hermes';             Layout='folder'; Path="$home_\.hermes\skills";          DetectRoot="$home_\.hermes" }
     [pscustomobject]@{ Name='tau';                Layout='folder'; Path="$home_\.tau\skills";             DetectRoot="$home_\.tau" }
